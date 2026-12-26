@@ -17,7 +17,7 @@ const leadSchema = new mongoose.Schema(
     },
     customer: {
       name: text(100),
-      email: { ...text(200), lowercase: true, match: [/^\S+@\S+\.\S+$/, 'Invalid email'] },
+      email: { ...text(200, function () { return this.source === 'website'; }), lowercase: true, match: [/^\S+@\S+\.\S+$/, 'Invalid email'] },
       phone: { ...text(20), match: [/^\+?[0-9 ()-]{7,20}$/, 'Invalid phone number'] },
     },
     service: {
