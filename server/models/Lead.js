@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import mongoose from 'mongoose';
 
 const text = (max, required = true) => ({ type: String, trim: true, maxlength: max, required });
@@ -7,6 +8,13 @@ const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/J
 
 const leadSchema = new mongoose.Schema(
   {
+    // Booking number the customer quotes when contacting the business
+    reference: {
+      type: String,
+      unique: true,
+      sparse: true,
+      default: () => 'CET-' + randomBytes(3).toString('hex').toUpperCase(),
+    },
     customer: {
       name: text(100),
       email: { ...text(200), lowercase: true, match: [/^\S+@\S+\.\S+$/, 'Invalid email'] },

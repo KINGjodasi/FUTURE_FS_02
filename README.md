@@ -9,3 +9,11 @@ Needs Node.js 20.6 or newer and a MongoDB Atlas cluster.
     # copy .env.example to .env and add your connection string
     npm run dev
     npm run test:lead   # in a second terminal
+
+## Run the website
+
+    cd client
+    npm install
+    npm run dev
+
+Keep the backend running too. Email settings are listed in server/.env.example.
